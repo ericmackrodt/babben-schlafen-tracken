@@ -2,7 +2,7 @@ package templates
 
 import "fmt"
 
-templ Edit(sleepID int64, startEpoch int64, endEpoch int64, ongoing bool) {
+templ Edit(sleepID int64, startEpoch int64, endEpoch int64, ongoing bool, minStartEpoch int64) {
 	@Layout("Edit Sleep") {
 		<div class="page edit-page">
 			<div class="edit-header">
@@ -18,7 +18,13 @@ templ Edit(sleepID int64, startEpoch int64, endEpoch int64, ongoing bool) {
 				</button>
 			</div>
 			<h1>Edit Sleep</h1>
-			<form method="POST" action="/sleep/edit" class="edit-form">
+			<p id="form-error" class="form-error" style="display:none"></p>
+			<form
+				method="POST"
+				action="/sleep/edit"
+				class="edit-form"
+				data-min-start={ fmt.Sprintf("%d", minStartEpoch) }
+			>
 				<input type="hidden" name="sleep_id" value={ fmt.Sprintf("%d", sleepID) }/>
 				<label class="field">
 					<span>Start time</span>

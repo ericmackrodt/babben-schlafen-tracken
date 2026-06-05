@@ -1,6 +1,8 @@
 package templates
 
-templ Home(babyName, babyPic string, asleep bool, since int64) {
+import "fmt"
+
+templ Home(babyName, babyPic string, asleep bool, since int64, sleepsJSON string, days []DayInfo, lastAwoken int64) {
 	@Layout(babyName + " — Sleep Tracker") {
 		<header class="top-bar">
 			if babyPic != "" {
@@ -11,7 +13,31 @@ templ Home(babyName, babyPic string, asleep bool, since int64) {
 			<span class="baby-name">{ babyName }</span>
 		</header>
 		<div class="page home-page">
-			@SleepStatus(asleep, since)
+			<section class="daily-summary">
+				<h2 class="section-title">Daily summary</h2>
+				<div class="day-ruler">
+					<div class="ruler-ticks"></div>
+					<div class="ruler-labels">
+						<span>12am</span>
+						<span>6am</span>
+						<span>12pm</span>
+						<span>6pm</span>
+						<span>12am</span>
+					</div>
+				</div>
+				for _, day := range days {
+					<div class="day-row">
+						<span class="day-label">{ day.Label }</span>
+						<day-bar
+							sleeps={ sleepsJSON }
+							day-start={ fmt.Sprintf("%d", day.DayStart) }
+							last-awoken={ fmt.Sprintf("%d", lastAwoken) }
+							class="day-bar"
+						></day-bar>
+					</div>
+				}
+			</section>
 		</div>
+		@SleepStatus(asleep, since)
 	}
 }

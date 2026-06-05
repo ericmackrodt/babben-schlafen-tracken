@@ -60,6 +60,70 @@ func CreateBaby(db *sql.DB, name, dob, pic string, lastAwoken sql.NullInt64) err
 	return err
 }
 
+func GetSleepsAfter(db *sql.DB, babyID string, since int64) ([]Sleep, error) {
+	rows, err := db.Query(
+		`SELECT id, baby_id, start_time, end_time FROM sleep
+		 WHERE baby_id = ? AND start_time >= ?
+		 ORDER BY start_time ASC`,
+		babyID, since,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []Sleep
+	for rows.Next() {
+		var s Sleep
+		if err := rows.Scan(&s.ID, &s.BabyID, &s.StartTime, &s.EndTime); err != nil {
+			return nil, err
+		}
+		out = append(out, s)
+	}
+	return out, rows.Err()
+}
+
+// GetSleepsOverlappingDay returns sleeps that overlap [dayStart, dayEnd) (epoch seconds).
+func GetSleepsOverlappingDay(db *sql.DB, babyID string, dayStart, dayEnd int64) ([]Sleep, error) {
+	rows, err := db.Query(
+		`SELECT id, baby_id, start_time, end_time FROM sleep
+		 WHERE baby_id = ?
+		   AND start_time < ?
+		   AND (end_time > ? OR end_time IS NULL)
+		 ORDER BY start_time ASC`,
+		babyID, dayEnd, dayStart,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []Sleep
+	for rows.Next() {
+		var s Sleep
+		if err := rows.Scan(&s.ID, &s.BabyID, &s.StartTime, &s.EndTime); err != nil {
+			return nil, err
+		}
+		out = append(out, s)
+	}
+	return out, rows.Err()
+}
+
+// GetSleepBefore returns the most recent sleep that ended before the given sleep started.
+func GetSleepBefore(db *sql.DB, babyID string, sleepID int64) (*Sleep, error) {
+	row := db.QueryRow(
+		`SELECT id, baby_id, start_time, end_time FROM sleep
+		 WHERE baby_id = ? AND id < ?
+		 ORDER BY id DESC LIMIT 1`,
+		babyID, sleepID,
+	)
+	var s Sleep
+	if err := row.Scan(&s.ID, &s.BabyID, &s.StartTime, &s.EndTime); err == sql.ErrNoRows {
+		return nil, nil
+	} else if err != nil {
+		return nil, err
+	}
+	return &s, nil
+}
+
 func GetLatestSleep(db *sql.DB, babyID string) (*Sleep, error) {
 	row := db.QueryRow(`SELECT id, baby_id, start_time, end_time FROM sleep WHERE baby_id = ? ORDER BY id DESC LIMIT 1`, babyID)
 	var s Sleep
