@@ -5,12 +5,15 @@ import "fmt"
 templ Home(babyName, babyPic string, asleep bool, since int64, sleepsJSON string, days []DayInfo, lastAwoken int64) {
 	@Layout(babyName + " — Sleep Tracker") {
 		<header class="top-bar">
-			if babyPic != "" {
-				<img src={ babyPic } alt={ babyName } class="avatar avatar-sm"/>
-			} else {
-				<div class="avatar avatar-sm avatar-placeholder">{ string([]rune(babyName)[0:1]) }</div>
-			}
-			<span class="baby-name">{ babyName }</span>
+			<span class="app-name">Babben Schlafen Tracken</span>
+			<div class="top-bar-baby">
+				if babyPic != "" {
+					<img src={ babyPic } alt={ babyName } class="avatar avatar-sm"/>
+				} else {
+					<div class="avatar avatar-sm avatar-placeholder">{ string([]rune(babyName)[0:1]) }</div>
+				}
+				<span class="baby-name">{ babyName }</span>
+			</div>
 		</header>
 		<div class="page home-page">
 			<section class="daily-summary">
