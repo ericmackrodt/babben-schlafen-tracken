@@ -63,7 +63,7 @@ class DayBar extends HTMLElement {
     if (cutoff < dayEnd)  segments.push({ type: 'remainder', start: cutoff, end: dayEnd })
 
     const total = dayEnd - dayStart
-    const color = { awake: '#fbbf24', sleep: '#6366f1', remainder: 'rgba(128,128,128,0.25)' }
+    const color = { awake: '#f5c842', sleep: '#1a3060', remainder: 'rgba(100,130,160,0.2)' }
 
     const stops = []
     for (const seg of segments) {

@@ -1,30 +1,30 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ── Base (light / awake — default for all pages) ── */
+/* ── Base (day sky / awake) ── */
 :root {
-  --bg:        #f0edff;
-  --surface:   #ffffff;
-  --surface2:  #e4dfff;
-  --accent:    #5a4fd8;
-  --accent2:   #4a3fc8;
-  --text:      #1a1730;
-  --text-muted:#7060b0;
-  --danger:    #e05c6e;
+  --bg:        #d6ecf8;
+  --surface:   #eef7fd;
+  --surface2:  #bcdff4;
+  --accent:    #1a7fc1;
+  --accent2:   #0f5f96;
+  --text:      #0b2840;
+  --text-muted:#4a7ea0;
+  --danger:    #d94f4f;
   --radius:    16px;
   --font:      system-ui, -apple-system, sans-serif;
-  --transition: background 0.4s ease, color 0.4s ease;
+  --transition: background 0.5s ease, color 0.5s ease;
 }
 
-/* ── Dark theme when asleep ── */
+/* ── Night sky when asleep ── */
 :root:has(.is-asleep),
 body:has(.is-asleep) {
-  --bg:        #0d0d14;
-  --surface:   #181822;
-  --surface2:  #22222f;
-  --accent:    #7c6ff7;
-  --accent2:   #a89cf7;
-  --text:      #ece8ff;
-  --text-muted:#7870a8;
+  --bg:        #05080f;
+  --surface:   #0c1120;
+  --surface2:  #141d32;
+  --accent:    #8ba7dc;
+  --accent2:   #a8bfe8;
+  --text:      #dde8f7;
+  --text-muted:#5c7299;
 }
 
 html, body {
