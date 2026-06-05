@@ -1,0 +1,45 @@
+package templates
+
+import "fmt"
+
+templ Edit(sleepID int64, startEpoch int64, endEpoch int64, ongoing bool) {
+	@Layout("Edit Sleep") {
+		<div class="page edit-page">
+			<div class="edit-header">
+				<a href="/" class="btn btn-ghost">← Back</a>
+				<button
+					class="btn btn-danger"
+					hx-delete="/sleep/latest"
+					hx-confirm="Delete this sleep?"
+					hx-target="body"
+					hx-push-url="/"
+				>
+					Delete
+				</button>
+			</div>
+			<h1>Edit Sleep</h1>
+			<form method="POST" action="/sleep/edit" class="edit-form">
+				<input type="hidden" name="sleep_id" value={ fmt.Sprintf("%d", sleepID) }/>
+				<label class="field">
+					<span>Start time</span>
+					<div class="time-field" data-epoch={ fmt.Sprintf("%d", startEpoch) } data-epoch-input="start_epoch">
+						<input type="time" class="time-input"/>
+						<input type="hidden" name="start_epoch" id="start_epoch" value={ fmt.Sprintf("%d", startEpoch) }/>
+					</div>
+				</label>
+				<label class={ templ.Classes("field", templ.KV("field-disabled", ongoing)) }>
+					<span>End time</span>
+					if ongoing {
+						<p class="ongoing-note">Sleep is ongoing</p>
+					} else {
+						<div class="time-field" data-epoch={ fmt.Sprintf("%d", endEpoch) } data-epoch-input="end_epoch">
+							<input type="time" class="time-input"/>
+							<input type="hidden" name="end_epoch" id="end_epoch" value={ fmt.Sprintf("%d", endEpoch) }/>
+						</div>
+					}
+				</label>
+				<button type="submit" class="btn btn-primary">Save</button>
+			</form>
+		</div>
+	}
+}

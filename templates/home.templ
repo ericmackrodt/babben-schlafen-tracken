@@ -1,0 +1,17 @@
+package templates
+
+templ Home(babyName, babyPic string, asleep bool, since int64) {
+	@Layout(babyName + " — Sleep Tracker") {
+		<header class="top-bar">
+			if babyPic != "" {
+				<img src={ babyPic } alt={ babyName } class="avatar avatar-sm"/>
+			} else {
+				<div class="avatar avatar-sm avatar-placeholder">{ string([]rune(babyName)[0:1]) }</div>
+			}
+			<span class="baby-name">{ babyName }</span>
+		</header>
+		<div class="page home-page">
+			@SleepStatus(asleep, since)
+		</div>
+	}
+}

@@ -1,0 +1,29 @@
+package templates
+
+templ Setup() {
+	@Layout("Baby Setup") {
+		<div class="page setup-page">
+			<h1>Setup Baby</h1>
+			<form method="POST" action="/setup" enctype="multipart/form-data" class="setup-form">
+				<label class="field">
+					<span>Name</span>
+					<input type="text" name="name" required placeholder="Baby's name"/>
+				</label>
+				<label class="field">
+					<span>Date of birth</span>
+					<input type="date" name="dob" required/>
+				</label>
+				<label class="field">
+					<span>Last awoken</span>
+					<input type="datetime-local" id="last_awoken_dt"/>
+					<input type="hidden" name="last_awoken" id="last_awoken"/>
+				</label>
+				<label class="field">
+					<span>Profile photo</span>
+					<input type="file" name="pic" accept="image/*"/>
+				</label>
+				<button type="submit" class="btn btn-primary">Save</button>
+			</form>
+		</div>
+	}
+}

@@ -1,0 +1,29 @@
+package templates
+
+import "fmt"
+
+templ SleepStatus(asleep bool, since int64) {
+	if asleep {
+		<div id="sleep-status" class="sleep-status is-asleep">
+			<p class="status-label">Asleep for</p>
+			<elapsed-timer since={ fmt.Sprintf("%d", since) } class="timer"></elapsed-timer>
+			<div class="button-col">
+				<a href="/sleep/edit" class="btn btn-secondary">Edit</a>
+				<button class="btn btn-primary btn-full" hx-post="/sleep/stop" hx-target="#sleep-status" hx-swap="outerHTML">
+					Wake up
+				</button>
+			</div>
+		</div>
+	} else {
+		<div id="sleep-status" class="sleep-status is-awake">
+			<p class="status-label">Awake for</p>
+			<elapsed-timer since={ fmt.Sprintf("%d", since) } class="timer"></elapsed-timer>
+			<div class="button-col">
+				<a href="/sleep/edit" class="btn btn-secondary">Edit</a>
+				<button class="btn btn-primary btn-full" hx-post="/sleep/start" hx-target="#sleep-status" hx-swap="outerHTML">
+					Sleep
+				</button>
+			</div>
+		</div>
+	}
+}
